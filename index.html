@@ -1,0 +1,114 @@
+<!-- Trigger rebuild -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PS Vita Jailbreak Portal</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background-color: #f0f0f0; color: #333; }
+    input[type="text"] { padding: 5px; width: 200px; margin-top: 5px; }
+    button { padding: 5px 10px; margin-left: 10px; cursor: pointer; }
+    #result, #downgradeResult { margin-top: 10px; font-weight: bold; }
+    h2 { margin-top: 30px; }
+    label { display: block; margin-top: 10px; font-weight: bold; }
+    a { color: #0066cc; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <h1>Welcome to the PS Vita Jailbreak Portal</h1>
+  <p>This site provides tools, guides, and compatibility checkers for jailbreaking your PS Vita.</p>
+
+  <h2>Jailbreak Site</h2>
+  <ul>
+    <li><a href="https://jailbreak.psp2.dev" target="_blank">Launch HENlo Exploit</a></li>
+  </ul>
+
+  <h2>Instructions</h2>
+  <ol>
+    <li>Visit the HENlo site using your PS Vita browser</li>
+    <li>Follow the on-screen instructions to install homebrew tools</li>
+  </ol>
+
+  <h2>Needed Products</h2>
+  <ul>
+    <li><strong>PS Vita (Firmware 3.65–3.74):</strong> Compatible with HENlo exploit</li>
+    <li><strong>Internet Connection:</strong> Required to access jailbreak site</li>
+    <li><strong>USB Cable:</strong> For transferring files from PC to Vita</li>
+    <li><strong>microSD Card (32GB or higher):</strong> For storing homebrew apps and games</li>
+    <li><strong>SD2Vita Adapter:</strong> Enables use of microSD card as main storage</li>
+  </ul>
+
+  <h2>Recommended Products</h2>
+  <ul>
+    <li><strong>QCMA:</strong> Open-source content manager for file transfers</li>
+    <li><strong>VitaShell:</strong> File manager app for installing and managing homebrew</li>
+    <li><strong>Ensō:</strong> Makes the jailbreak permanent (for firmware 3.65–3.68)</li>
+    <li><strong>Adrenaline:</strong> PSP emulator for playing PSP and PS1 games</li>
+    <li><strong>VitaDeploy:</strong> All-in-one tool for installing firmware, homebrew, and downgrading</li>
+  </ul>
+
+  <h2>Model Compatibility Checker</h2>
+  <label for="modelInput">Enter your PS Vita model:</label>
+  <input type="text" id="modelInput" placeholder="e.g. PS Vita 1000" />
+  <button onclick="checkModel()">Check</button>
+  <div id="result"></div>
+
+  <h2>Downgrade Availability Checker</h2>
+  <label for="firmwareInput">Enter your firmware version:</label>
+  <input type="text" id="firmwareInput" placeholder="e.g. 3.74" />
+  <button onclick="checkDowngrade()">Check</button>
+  <div id="downgradeResult"></div>
+
+  <p>⚠️ Always follow trusted guides. Jailbreaking and downgrading carry risks.</p>
+
+  <script>
+    function checkModel() {
+      const input = document.getElementById("modelInput").value.trim().toLowerCase().replace(/\s+/g, "");
+      const modelAliases = {
+        "psvita1000": ["psvita1000", "psvitaoled", "vitafat", "vitaoled"],
+        "psvita2000": ["psvita2000", "psvitaslim", "vitaslim", "slim"],
+        "pstv": ["pstv", "playstationtv", "vitatv", "psvitatv"]
+      };
+      const result = document.getElementById("result");
+      let isCompatible = false;
+
+      for (const model in modelAliases) {
+        if (modelAliases[model].includes(input)) {
+          isCompatible = true;
+          break;
+        }
+      }
+
+      if (isCompatible) {
+        result.textContent = "✅ Yes, your model is compatible!";
+        result.style.color = "green";
+      } else {
+        result.textContent = "❌ No, your model is not currently supported.";
+        result.style.color = "red";
+      }
+    }
+
+    function checkDowngrade() {
+      const input = document.getElementById("firmwareInput").value.trim();
+      const version = parseFloat(input);
+      const result = document.getElementById("downgradeResult");
+
+      if (isNaN(version)) {
+        result.textContent = "⚠️ Please enter a valid firmware number.";
+        result.style.color = "orange";
+      } else if (version >= 3.60 && version <= 3.74) {
+        result.textContent = "✅ Downgrade is possible using VitaDeploy and firmware files.";
+        result.style.color = "green";
+      } else if (version < 3.60) {
+        result.textContent = "⚠️ You're already on a low firmware. Downgrade not needed.";
+        result.style.color = "blue";
+      } else {
+        result.textContent = "❌ Downgrade not available for this firmware. VitaDeploy does not support 3.75+.";
+        result.style.color = "red";
+      }
+    }
+  </script>
+</body>
+</html>
